@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title> 
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+     
+    <header>
+        <h1>Student Management Dashboard</h1>
+        
+    </header>
+    
+    <section class="stats"> 
+        <div class="card1">  
+            <h2 id="totalStudents">0</h2>
+            <p>Total Students</p>
+        </div> 
+        <div class="card2">
+            <h2 id="classCount">0</h2>
+            <p>Unique Classes</p>
+        </div> 
+        <div class="card3"> 
+            <h2 id="avgAge">0</h2>
+            <p>Average Age</p>
+        </div>
+    </section>  
+   
+    <section class="controls">
+        <button id="addStudentBtn">+ Add Student</button>
+        <input type="text" id="searchInput" placeholder="Search by name or roll..."> 
+         <select id="sortBy" onchange="sortStudents()">
+  <option value="">Sort By</option>
+  <option value="name">Name</option>
+  <option value="roll">Roll Number</option>
+  <option value="class">Class</option>
+</select>
+       <button onclick="toggleDarkMode()">Dark Mode</button>
+       <div id="pagination"></div>
+
+    </section>    
+    
+    <section class="student-table">
+        <table>
+            <thead> 
+        <tr>
+             <th>Photo</th>
+             <th>Name</th>
+             <th>Roll No</th>
+              <th>Class</th>
+              <th>Age</th>
+               <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="studentBody"></tbody>
+        </table>
+    </section>
+    
+    <div id="popupForm" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="formTitle">Add Student</h2>
+
+            <input type="text" id="name" placeholder="Enter name">
+            <input type="number" id="roll" placeholder="Roll number">
+            <input type="text" id="class" placeholder="Class">
+            <input type="number" id="age" placeholder="Age">
+             <input type="file" id="photo" accept="image/*">  
+            
+            <button id="saveStudentBtn">Save</button>
+            <button id="closeFormBtn" class="close-btn">Cancel</button>
+        </div>
+    </div>
+   
+    <script src="script.js"></script>
+</body>
+</html>
